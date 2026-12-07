@@ -4,6 +4,7 @@
 # Secrets on that environment: DEV_SERVER_HOST / DEV_SERVER_PORT / DEV_SERVER_USERNAME / DEV_SERVER_SSH_KEY,
 # and DEPLOY_APP_DIR (the clone's directory on the server — kept in secrets so it is masked in public logs).
 # The server's clone fetches with whatever remote/credentials it is configured with; API_PORT comes from its .env.
+# Optional repository variable: CF_WEB_ANALYTICS (Cloudflare Web Analytics, "domain=token"; unset → no beacon).
 name: CI & deploy
 
 on:
@@ -100,6 +101,8 @@ jobs:
             fi
 
             echo "🔨 Building web..."
+            # Cloudflare Web Analytics, "domain=token" (apps/web/vite.config.ts → cfWebAnalytics); unset → no beacon
+            export CF_WEB_ANALYTICS='${{ vars.CF_WEB_ANALYTICS }}'
             pnpm --filter @opencouncil/web build
 
             echo "🗃️  Syncing DB schema (drizzle push, non-interactive)..."

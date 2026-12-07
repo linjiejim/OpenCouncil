@@ -64,6 +64,7 @@
   - `DEV_SERVER_HOST` / `DEV_SERVER_PORT` / `DEV_SERVER_USERNAME` / `DEV_SERVER_SSH_KEY`：用 CI 专用的登录钥匙，不要用个人钥匙；
   - `DEPLOY_APP_DIR`：服务器上的仓库目录。它不算机密，放 secrets 是为了在公开的运行日志里打码。
 - 配一个仓库变量 `DEPLOY_ENVIRONMENT`，值是上面那个 environment 的名字。
+- 可选：仓库变量 `CF_WEB_ANALYTICS`（`域名=token`，多个用逗号隔开）给部署构建加 Cloudflare Web Analytics，只在匹配的域名上加载；不配就不加。
 
 服务器上的克隆用它自己配好的远端拉代码：仓库公开时用 HTTPS 地址即可；私有仓库就给它配一把只读 deploy key（`git config core.sshCommand "ssh -i <key>"`）。健康检查的端口从服务器的 `.env` 读，不会出现在日志里。
 
